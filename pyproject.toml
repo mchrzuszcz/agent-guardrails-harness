@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-guardrails-harness"
 version = "0.1.0"
-description = "Deterministic policy engine, kill switch, anti-leakage anonymizer, secret redaction, and append-only eval ledger for AI agents."
+description = "Deterministic tool-call policy gate, kill switch, and baseline regression eval harness for AI agents."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
