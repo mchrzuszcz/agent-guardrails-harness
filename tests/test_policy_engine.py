@@ -66,6 +66,18 @@ def test_blocks_disallowed_endpoint_operation_and_duplicate() -> None:
     assert "DUPLICATE_ACTION_ID" in joined
 
 
+def test_blocks_credential_in_url_smuggling() -> None:
+    engine = PolicyEngine(PolicyConfig(allowed_endpoints=["api.example.com"]))
+    decision = engine.evaluate(
+        _make_intent(endpoint="https://user:secret@api.example.com/v1/items"),
+        BudgetState(),
+        now_utc=_make_now(),
+        seen_action_ids=set(),
+    )
+    assert decision.approved is False
+    assert any("DISALLOWED_ENDPOINT" in r for r in decision.reasons)
+
+
 def test_blocks_future_and_stale_timestamps() -> None:
     now = _make_now()
     engine = PolicyEngine(PolicyConfig(max_data_staleness_seconds=60))

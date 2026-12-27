@@ -60,6 +60,8 @@ class PolicyEngine:
         parsed = urlparse(cleaned)
         if parsed.scheme != "https":
             return False
+        if parsed.username is not None or parsed.password is not None:
+            return False
         return (parsed.hostname or "").lower() in allowed_set
 
     def evaluate(
