@@ -1,7 +1,5 @@
 # agent-guardrails-harness
 
-[![CI](https://github.com/mchrzuszcz/agent-guardrails-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/mchrzuszcz/agent-guardrails-harness/actions/workflows/ci.yml)
-
 Deterministic tool-execution gate and regression eval harness for AI agents (Python 3.12+).
 
 ## What Problem This Solves
