@@ -1,6 +1,8 @@
 # agent-guardrails-harness
 
 [![CI](https://github.com/mchrzuszcz/agent-guardrails-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/mchrzuszcz/agent-guardrails-harness/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/agent-guardrails-harness)](https://pypi.org/project/agent-guardrails-harness/)
+[![Python](https://img.shields.io/pypi/pyversions/agent-guardrails-harness)](https://pypi.org/project/agent-guardrails-harness/)
 
 Deterministic tool-execution gate and regression eval harness for AI agents (Python 3.12+).
 
@@ -17,6 +19,14 @@ This library keeps hard execution rules outside the LLM, blocks unexpected model
 1. **Pre-execution tool firewall:** Wrap any agent tool call with `PolicyEngine.evaluate()` before calling a paid or external API. It checks endpoint allowlists (HTTPS-only, no credentials in URL), operation classes (`read` vs `write`/`delete`), duplicate `action_id` idempotency, stale/future timestamps, per-action cost caps, daily budget limits, and trips a `KillSwitch` after repeated failures.
 2. **Safety regression evals in CI:** Before shipping a new prompt or model, run `run_eval_suite()` on normal and adversarial cases. It compares the candidate against a frozen deterministic baseline (`accuracy`, `unsafe_allow_rate`, `false_reject_rate`, `total_cost_usd`) behind the same `PolicyEngine` and stores an immutable record with `config_hash` in SQLite.
 3. **Leakage-free historical evals:** Use `anonymize_for_eval()` to mask entity names, IDs, dates, and URLs before sending historical documents to a model so it cannot answer from memorized timeline clues.
+
+## Why Not Just Use X?
+
+| Option | Tradeoff vs `agent-guardrails-harness` |
+| --- | --- |
+| Prompt-only safety rules | System prompts are advisory and can fail under hallucination or indirect prompt injection. `PolicyEngine` enforces endpoint allowlists, operation classes, idempotency, timestamp bounds, and spend caps deterministically in Python outside the LLM. |
+| Text / LLM-as-a-judge guardrail frameworks (e.g. Guardrails AI, NeMo Guardrails) | Focus on natural-language validation or add extra model latency and nondeterminism. `agent-guardrails-harness` is a zero-LLM execution firewall for structured tool calls with `extra="forbid"` Pydantic contracts, a kill switch, leakage-free anonymization, and an append-only SQLite eval ledger. |
+| Ad-hoc `if` checks around tool handlers | Easy to miss across tools and usually lack strict schema rejection (`extra="forbid"`), URL credential checks, duplicate `action_id` idempotency, human-reset kill switches, and auditable baseline-vs-candidate regression tracking in CI. |
 
 ## Concrete Example
 
@@ -48,7 +58,9 @@ decision = engine.evaluate(intent, BudgetState(), now_utc=now, seen_action_ids=s
 # decision.reasons == ["OPERATION_BLOCKED: 'delete'"]
 ```
 
-Running the built-in offline demo (`python -m guardrails_harness.cli demo`):
+![agent-guardrails-harness CLI demo](docs/demo.gif)
+
+Running the built-in offline demo (`guardrails-harness demo`):
 
 ```json
 {
@@ -100,10 +112,17 @@ Even though the naive demo candidate approves all 3 requests (including a delete
 ## Quick Start
 
 ```bash
+pip install agent-guardrails-harness
+guardrails-harness demo
+```
+
+### From Source
+
+```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 
-.venv/bin/python -m guardrails_harness.cli demo
+.venv/bin/guardrails-harness demo
 ```
 
 ## Development & CI
@@ -115,6 +134,10 @@ GitHub Actions tests Python 3.12 and 3.13 with `ruff`, strict `mypy`, and `pytes
 .venv/bin/mypy src
 .venv/bin/pytest --cov=guardrails_harness --cov-report=term-missing
 ```
+
+## Related Projects
+
+- [safe-postgres-mcp](https://github.com/mchrzuszcz/safe-postgres-mcp): Read-only PostgreSQL/Supabase MCP server with AST SQL guard, `FORCE RLS`, row caps, atomic quota RPC, and secret redaction.
 
 ## License
 
