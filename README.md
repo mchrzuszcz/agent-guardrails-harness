@@ -138,6 +138,7 @@ GitHub Actions tests Python 3.12 and 3.13 with `ruff`, strict `mypy`, and `pytes
 ## Related Projects
 
 - [safe-postgres-mcp](https://github.com/mchrzuszcz/safe-postgres-mcp): Read-only PostgreSQL/Supabase MCP server with AST SQL guard, `FORCE RLS`, row caps, atomic quota RPC, and secret redaction.
+- [codegraph-mcp](https://github.com/mchrzuszcz/codegraph-mcp): Read-only MCP server for deterministic TypeScript/JavaScript dependency graphs, blast radius, and git co-change coupling.
 
 ## License
 
