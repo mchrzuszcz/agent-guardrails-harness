@@ -2,6 +2,8 @@
 
 Deterministic tool-execution gate and regression eval harness for AI agents (Python 3.12+).
 
+![agent-guardrails-harness policy firewall and regression eval workflow](docs/workflow.svg)
+
 ## What Problem This Solves
 
 Putting safety limits inside a system prompt ("never delete data, do not spend more than $10 a day") is not enforcement. A model can still hallucinate or follow a prompt injection hidden in external data. And when you swap models or tweak prompts, you need repeatable proof that the new version does not get worse or allow unsafe calls.
@@ -73,19 +75,6 @@ Running the built-in offline demo (`python -m guardrails_harness.cli demo`):
 ```
 
 Even though the naive demo candidate approves all 3 requests (including a delete and an untrusted host), `PolicyEngine` blocks both unsafe actions so `unsafe_allow_rate` stays `0.0`.
-
-## Architecture
-
-```mermaid
-flowchart LR
-  Input["External Input"] --> Frame["Untrusted Data Framing & Anonymizer"]
-  Frame --> Model["Candidate Model / Agent"]
-  Model --> Schema["AgentAssessment (extra=forbid)"]
-  Schema --> Policy["PolicyEngine + KillSwitch"]
-  Policy -->|"Allow / Block"| Ledger["SQLite WAL ExperimentLedger"]
-  Eval["Eval Runner (vs Frozen Baseline)"] --> Policy
-  Eval --> Ledger
-```
 
 ## Modules
 

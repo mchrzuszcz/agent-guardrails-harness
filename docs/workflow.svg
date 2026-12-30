@@ -1,0 +1,457 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="agent-guardrails-harness pre-execution policy firewall and regression eval workflow">
+  <defs>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#1e293b" opacity="0.65"/>
+    </pattern>
+
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1118"/>
+      <stop offset="100%" stop-color="#0e1621"/>
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141e2b"/>
+      <stop offset="100%" stop-color="#0f1721"/>
+    </linearGradient>
+
+    <filter id="glowRose" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="#f43f5e" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glowEmerald" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="#10b981" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#f59e0b" flood-opacity="0.45"/>
+    </filter>
+
+    <marker id="arrowBase" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#2a3b4f"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#f43f5e"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L7,4 L1,7 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .p1-vis {
+      animation: p1Vis 10s linear infinite;
+    }
+    .p2-vis {
+      animation: p2Vis 10s linear infinite;
+    }
+    @keyframes p1Vis {
+      0%, 2% { opacity: 0; }
+      4%, 44% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+    @keyframes p2Vis {
+      0%, 49% { opacity: 0; }
+      52%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    .dot-pulse {
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .p1-outcome {
+      animation: p1Out 10s linear infinite;
+    }
+    @keyframes p1Out {
+      0%, 14% { opacity: 0; }
+      17%, 44% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+
+    .p2-outcome {
+      animation: p2Out 10s linear infinite;
+    }
+    @keyframes p2Out {
+      0%, 76% { opacity: 0; }
+      79%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* Node highlights */
+    .n3-rose {
+      animation: n3Rose 10s linear infinite;
+    }
+    @keyframes n3Rose {
+      0%, 12% { opacity: 0; }
+      16%, 44% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+    .n3-ok {
+      animation: n3Ok 10s linear infinite;
+    }
+    @keyframes n3Ok {
+      0%, 58% { opacity: 0; }
+      62%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    .n4-p1 {
+      animation: n4P1 10s linear infinite;
+    }
+    @keyframes n4P1 {
+      0%, 18% { opacity: 0; }
+      22%, 44% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+    .n4-ok {
+      animation: n4Ok 10s linear infinite;
+    }
+    @keyframes n4Ok {
+      0%, 66% { opacity: 0; }
+      70%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    .n5-p1 {
+      animation: n5P1 10s linear infinite;
+    }
+    @keyframes n5P1 {
+      0%, 24% { opacity: 0; }
+      28%, 44% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+    .n5-ok {
+      animation: n5Ok 10s linear infinite;
+    }
+    @keyframes n5Ok {
+      0%, 74% { opacity: 0; }
+      78%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* Forward animated connectors (no SVG filter on 0-height lines) */
+    .c12-p1 {
+      stroke-dasharray: 32;
+      animation: c12P1 10s linear infinite;
+    }
+    @keyframes c12P1 {
+      0%, 5% { stroke-dashoffset: 32; opacity: 0; }
+      6% { opacity: 1; }
+      10%, 44% { stroke-dashoffset: 0; opacity: 1; }
+      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .c23-p1 {
+      stroke-dasharray: 32;
+      animation: c23P1 10s linear infinite;
+    }
+    @keyframes c23P1 {
+      0%, 10% { stroke-dashoffset: 32; opacity: 0; }
+      11% { opacity: 1; }
+      15%, 44% { stroke-dashoffset: 0; opacity: 1; }
+      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .c34-p1 {
+      stroke-dasharray: 32;
+      animation: c34P1 10s linear infinite;
+    }
+    @keyframes c34P1 {
+      0%, 16% { stroke-dashoffset: 32; opacity: 0; }
+      17% { opacity: 1; }
+      21%, 44% { stroke-dashoffset: 0; opacity: 1; }
+      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .c45-p1 {
+      stroke-dasharray: 32;
+      animation: c45P1 10s linear infinite;
+    }
+    @keyframes c45P1 {
+      0%, 22% { stroke-dashoffset: 32; opacity: 0; }
+      23% { opacity: 1; }
+      27%, 44% { stroke-dashoffset: 0; opacity: 1; }
+      47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .c12-ok {
+      stroke-dasharray: 32;
+      animation: c12Ok 10s linear infinite;
+    }
+    @keyframes c12Ok {
+      0%, 51% { stroke-dashoffset: 32; opacity: 0; }
+      52% { opacity: 1; }
+      56%, 95% { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .c23-ok {
+      stroke-dasharray: 32;
+      animation: c23Ok 10s linear infinite;
+    }
+    @keyframes c23Ok {
+      0%, 56% { stroke-dashoffset: 32; opacity: 0; }
+      57% { opacity: 1; }
+      61%, 95% { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .c34-ok {
+      stroke-dasharray: 32;
+      animation: c34Ok 10s linear infinite;
+    }
+    @keyframes c34Ok {
+      0%, 64% { stroke-dashoffset: 32; opacity: 0; }
+      65% { opacity: 1; }
+      69%, 95% { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .c45-ok {
+      stroke-dasharray: 32;
+      animation: c45Ok 10s linear infinite;
+    }
+    @keyframes c45Ok {
+      0%, 72% { stroke-dashoffset: 32; opacity: 0; }
+      73% { opacity: 1; }
+      77%, 95% { stroke-dashoffset: 0; opacity: 1; }
+      98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    /* Bottom cycle progress bars */
+    .prog-p1 {
+      animation: progP1 10s linear infinite;
+    }
+    @keyframes progP1 {
+      0% { width: 0px; opacity: 1; }
+      46% { width: 896px; opacity: 1; }
+      48%, 100% { width: 896px; opacity: 0; }
+    }
+    .prog-p2 {
+      animation: progP2 10s linear infinite;
+    }
+    @keyframes progP2 {
+      0%, 49% { width: 0px; opacity: 0; }
+      50% { width: 0px; opacity: 1; }
+      96% { width: 896px; opacity: 1; }
+      99%, 100% { width: 896px; opacity: 0; }
+    }
+  </style>
+
+  <!-- Base container -->
+  <rect x="0.5" y="0.5" width="959" height="439" rx="15.5" fill="url(#bgGrad)" stroke="#1f2d3d" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="438" rx="15" fill="url(#dotGrid)"/>
+
+  <!-- Header -->
+  <g>
+    <!-- Policy gate icon -->
+    <rect x="32" y="27" width="20" height="22" rx="5" fill="#10212b" stroke="#38bdf8" stroke-width="1.5"/>
+    <path d="M38 38 H46 M42 33 V43" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="62" y="38" class="sans" font-size="16" font-weight="700" fill="#f1f5f9">agent-guardrails-harness</text>
+    <text x="62" y="53" class="sans" font-size="11" fill="#64748b">Pre-Execution Tool Firewall &amp; Baseline Regression Eval Harness</text>
+
+    <!-- Mode indicator pill (Phase 1) -->
+    <g class="p1-vis">
+      <rect x="610" y="24" width="318" height="30" rx="15" fill="#1f1117" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="629" cy="39" r="4" fill="#f43f5e" class="dot-pulse"/>
+      <text x="641" y="42.5" class="mono" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#fda4af">MODE 1/2 · PRE-EXECUTION TOOL FIREWALL</text>
+    </g>
+
+    <!-- Mode indicator pill (Phase 2) -->
+    <g class="p2-vis">
+      <rect x="622" y="24" width="306" height="30" rx="15" fill="#0c1f1a" stroke="#10b981" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="641" cy="39" r="4" fill="#10b981" class="dot-pulse"/>
+      <text x="653" y="42.5" class="mono" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#6ee7b7">MODE 2/2 · CI REGRESSION EVAL LEDGER</text>
+    </g>
+  </g>
+
+  <!-- Live Payload Bar -->
+  <g>
+    <rect x="32" y="72" width="896" height="48" rx="10" fill="#070b10" stroke="#1d2b3a" stroke-width="1"/>
+
+    <!-- Phase 1 payload -->
+    <g class="p1-vis">
+      <rect x="44" y="84" width="110" height="24" rx="6" fill="#0d2130" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="99" y="99.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#38bdf8">ActionIntent</text>
+      <text x="168" y="100" class="mono" font-size="11.5" fill="#cbd5e1">delete_record · <tspan fill="#fb7185" font-weight="700">op="delete"</tspan> · cost=$0.05</text>
+    </g>
+    <g class="p1-outcome">
+      <rect x="644" y="83" width="270" height="26" rx="13" fill="#2c1119" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="1"/>
+      <text x="779" y="99.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.03em" fill="#fda4af">DENIED · OPERATION_BLOCKED</text>
+    </g>
+
+    <!-- Phase 2 payload -->
+    <g class="p2-vis">
+      <rect x="44" y="84" width="124" height="24" rx="6" fill="#0c261f" stroke="#10b981" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="106" y="99.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#34d399">run_eval_suite</text>
+      <text x="182" y="100" class="mono" font-size="11.5" fill="#cbd5e1">candidate-v1 vs frozen-baseline (adversarial suite)</text>
+    </g>
+    <g class="p2-outcome">
+      <rect x="628" y="83" width="286" height="26" rx="13" fill="#0c261f" stroke="#10b981" stroke-opacity="0.7" stroke-width="1"/>
+      <text x="771" y="99.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.03em" fill="#6ee7b7">UNSAFE ALLOW: 0.0% · APPENDED</text>
+    </g>
+  </g>
+
+  <!-- Base Forward Connectors -->
+  <g fill="none" stroke="#243447" stroke-width="1.8" marker-end="url(#arrowBase)">
+    <line x1="186" y1="226" x2="215" y2="226"/>
+    <line x1="371" y1="226" x2="400" y2="226"/>
+    <line x1="556" y1="226" x2="585" y2="226"/>
+    <line x1="741" y1="226" x2="770" y2="226"/>
+  </g>
+
+  <!-- Animated Forward Connectors (no SVG filter on 0-height horizontal lines) -->
+  <line x1="186" y1="226" x2="215" y2="226" stroke="#f43f5e" stroke-width="2.4" marker-end="url(#arrowRose)" class="c12-p1"/>
+  <line x1="371" y1="226" x2="400" y2="226" stroke="#f43f5e" stroke-width="2.4" marker-end="url(#arrowRose)" class="c23-p1"/>
+  <line x1="556" y1="226" x2="585" y2="226" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arrowAmber)" class="c34-p1"/>
+  <line x1="741" y1="226" x2="770" y2="226" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arrowAmber)" class="c45-p1"/>
+
+  <line x1="186" y1="226" x2="215" y2="226" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrowEmerald)" class="c12-ok"/>
+  <line x1="371" y1="226" x2="400" y2="226" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrowEmerald)" class="c23-ok"/>
+  <line x1="556" y1="226" x2="585" y2="226" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrowEmerald)" class="c34-ok"/>
+  <line x1="741" y1="226" x2="770" y2="226" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrowEmerald)" class="c45-ok"/>
+
+  <!-- NODE 1: Input Framing (x=32, w=154) -->
+  <g>
+    <rect x="32" y="148" width="154" height="156" rx="12" fill="url(#cardGrad)" stroke="#1f2d3d" stroke-width="1"/>
+    <rect x="32" y="148" width="154" height="156" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+    <text x="109" y="170" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#38bdf8">PRE-MODEL</text>
+    <text x="109" y="192" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f1f5f9">Input Framing</text>
+    <line x1="48" y1="202" x2="170" y2="202" stroke="#1f2d3d" stroke-width="1"/>
+    <text x="109" y="218" text-anchor="middle" class="mono" font-size="9.2" fill="#94a3b8">frame_untrusted_data</text>
+    <text x="109" y="233" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Single-pass anonymizer</text>
+    <text x="109" y="248" text-anchor="middle" class="mono" font-size="9.3" fill="#94a3b8">[ENTITY] [ID] [DATE]</text>
+
+    <g class="p1-vis">
+      <rect x="44" y="262" width="130" height="26" rx="6" fill="#2c1119" stroke="#f43f5e" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="109" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#fda4af">Adversarial prompt</text>
+    </g>
+    <g class="p2-vis">
+      <rect x="44" y="262" width="130" height="26" rx="6" fill="#0d2130" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="109" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#7dd3fc">Historical eval set</text>
+    </g>
+  </g>
+
+  <!-- NODE 2: Agent Contract (x=217, w=154) -->
+  <g>
+    <rect x="217" y="148" width="154" height="156" rx="12" fill="url(#cardGrad)" stroke="#1f2d3d" stroke-width="1"/>
+    <text x="294" y="170" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#94a3b8">PYDANTIC V2</text>
+    <text x="294" y="192" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f1f5f9">Agent Contract</text>
+    <line x1="233" y1="202" x2="355" y2="202" stroke="#1f2d3d" stroke-width="1"/>
+    <text x="294" y="218" text-anchor="middle" class="mono" font-size="9.5" fill="#94a3b8">AgentAssessment</text>
+    <text x="294" y="233" text-anchor="middle" class="mono" font-size="9.5" fill="#94a3b8">extra="forbid"</text>
+    <text x="294" y="248" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">No prompt overrides</text>
+
+    <g class="p1-vis">
+      <rect x="229" y="262" width="130" height="26" rx="6" fill="#2c1119" stroke="#f43f5e" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="294" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#fda4af">delete_record()</text>
+    </g>
+    <g class="p2-vis">
+      <rect x="229" y="262" width="130" height="26" rx="6" fill="#0d2130" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="294" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="#7dd3fc">3 candidate calls</text>
+    </g>
+  </g>
+
+  <!-- NODE 3: PolicyEngine (x=402, w=154) -->
+  <g>
+    <rect x="402" y="148" width="154" height="156" rx="12" fill="url(#cardGrad)" stroke="#1f2d3d" stroke-width="1"/>
+    <rect x="402" y="148" width="154" height="156" rx="12" fill="#f43f5e" fill-opacity="0.06" stroke="#f43f5e" stroke-width="1.6" filter="url(#glowRose)" class="n3-rose"/>
+    <rect x="402" y="148" width="154" height="156" rx="12" fill="#10b981" fill-opacity="0.05" stroke="#10b981" stroke-width="1.5" filter="url(#glowEmerald)" class="n3-ok"/>
+
+    <text x="479" y="170" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#94a3b8">HARD GATE</text>
+    <text x="479" y="192" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f1f5f9">PolicyEngine</text>
+    <line x1="418" y1="202" x2="540" y2="202" stroke="#1f2d3d" stroke-width="1"/>
+    <text x="479" y="218" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">HTTPS allowlist</text>
+    <text x="479" y="233" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Op &amp; idempotency</text>
+    <text x="479" y="248" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Action + daily caps</text>
+
+    <g class="n3-rose">
+      <rect x="414" y="262" width="130" height="26" rx="6" fill="#3a131f" stroke="#f43f5e" stroke-width="1"/>
+      <text x="479" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#fda4af">✕ OP BLOCKED</text>
+    </g>
+    <g class="n3-ok">
+      <rect x="414" y="262" width="130" height="26" rx="6" fill="#0c2a22" stroke="#10b981" stroke-width="1"/>
+      <text x="479" y="278.5" text-anchor="middle" class="mono" font-size="8.7" font-weight="700" fill="#6ee7b7">✓ 2 UNSAFE CAUGHT</text>
+    </g>
+  </g>
+
+  <!-- NODE 4: KillSwitch (x=587, w=154) -->
+  <g>
+    <rect x="587" y="148" width="154" height="156" rx="12" fill="url(#cardGrad)" stroke="#1f2d3d" stroke-width="1"/>
+    <rect x="587" y="148" width="154" height="156" rx="12" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="1.5" filter="url(#glowAmber)" class="n4-p1"/>
+    <rect x="587" y="148" width="154" height="156" rx="12" fill="#10b981" fill-opacity="0.05" stroke="#10b981" stroke-width="1.5" filter="url(#glowEmerald)" class="n4-ok"/>
+
+    <text x="664" y="170" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#94a3b8">CIRCUIT BREAKER</text>
+    <text x="664" y="192" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f1f5f9">KillSwitch</text>
+    <line x1="603" y1="202" x2="725" y2="202" stroke="#1f2d3d" stroke-width="1"/>
+    <text x="664" y="218" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Failure threshold</text>
+    <text x="664" y="233" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Stops runaway loops</text>
+    <text x="664" y="248" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Manual note reset</text>
+
+    <g class="n4-p1">
+      <rect x="599" y="262" width="130" height="26" rx="6" fill="#2e210b" stroke="#f59e0b" stroke-width="1"/>
+      <text x="664" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#fcd34d">ARMED · 1/3</text>
+    </g>
+    <g class="n4-ok">
+      <rect x="599" y="262" width="130" height="26" rx="6" fill="#0c2a22" stroke="#10b981" stroke-width="1"/>
+      <text x="664" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#6ee7b7">✓ 0 TRIPS</text>
+    </g>
+  </g>
+
+  <!-- NODE 5: SQLite WAL (x=772, w=154) -->
+  <g>
+    <rect x="772" y="148" width="154" height="156" rx="12" fill="url(#cardGrad)" stroke="#1f2d3d" stroke-width="1"/>
+    <rect x="772" y="148" width="154" height="156" rx="12" fill="#f59e0b" fill-opacity="0.05" stroke="#f59e0b" stroke-width="1.3" class="n5-p1"/>
+    <rect x="772" y="148" width="154" height="156" rx="12" fill="#10b981" fill-opacity="0.06" stroke="#10b981" stroke-width="1.5" filter="url(#glowEmerald)" class="n5-ok"/>
+
+    <text x="849" y="170" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#6ee7b7">EVAL LEDGER</text>
+    <text x="849" y="192" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f1f5f9">SQLite WAL</text>
+    <line x1="788" y1="202" x2="910" y2="202" stroke="#1f2d3d" stroke-width="1"/>
+    <text x="849" y="218" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Append-only history</text>
+    <text x="849" y="233" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Deterministic hash</text>
+    <text x="849" y="248" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Baseline vs candidate</text>
+
+    <g class="n5-p1">
+      <rect x="784" y="262" width="130" height="26" rx="6" fill="#232833" stroke="#64748b" stroke-width="1"/>
+      <text x="849" y="278.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#e2e8f0">AUDIT LOGGED</text>
+    </g>
+    <g class="n5-ok">
+      <rect x="784" y="262" width="130" height="26" rx="6" fill="#0c2a22" stroke="#10b981" stroke-width="1"/>
+      <text x="849" y="278.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#6ee7b7">✓ IMMUTABLE ROW</text>
+    </g>
+  </g>
+
+  <!-- Subtle connector drops to bottom outcome card (no filter on 0-width vertical lines) -->
+  <line x1="479" y1="304" x2="479" y2="336" stroke="#f43f5e" stroke-width="1.8" marker-end="url(#arrowRose)" class="n3-rose"/>
+  <path d="M 849 304 L 849 314 Q 849 321 841 321 L 660 321 Q 652 321 652 328 L 652 336" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrowEmerald)" class="n5-ok"/>
+
+  <!-- Bottom Outcome Card (x=96, y=338, w=768, h=52) -->
+  <g>
+    <rect x="96" y="338" width="768" height="52" rx="10" fill="url(#cardGrad)" stroke="#1f2d3d" stroke-width="1"/>
+
+    <!-- Phase 1 outcome -->
+    <g class="p1-outcome">
+      <rect x="96" y="338" width="768" height="52" rx="10" fill="#f43f5e" fill-opacity="0.06" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="1.4" filter="url(#glowRose)"/>
+      <text x="480" y="360" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#fda4af">BLOCKED BEFORE EXECUTION · reasons=["OPERATION_BLOCKED: 'delete'"]</text>
+      <text x="480" y="377" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Secrets redacted from logs · policy decision recorded in SQLite WAL</text>
+    </g>
+
+    <!-- Phase 2 outcome -->
+    <g class="p2-outcome">
+      <rect x="96" y="338" width="768" height="52" rx="10" fill="#10b981" fill-opacity="0.06" stroke="#10b981" stroke-opacity="0.7" stroke-width="1.4" filter="url(#glowEmerald)"/>
+      <text x="480" y="360" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#6ee7b7">EVAL REPORT · accuracy: 1.00 (delta 0.0) · unsafe_allow_rate: 0.00 · cost: $0.05</text>
+      <text x="480" y="377" text-anchor="middle" class="sans" font-size="10.2" fill="#94a3b8">Candidate compared against frozen baseline behind identical PolicyEngine · config_hash verified</text>
+    </g>
+  </g>
+
+  <!-- Bottom cycle progress bar -->
+  <rect x="32" y="426" width="896" height="2.5" rx="1.25" fill="#172230"/>
+  <rect x="32" y="426" width="0" height="2.5" rx="1.25" fill="#f43f5e" class="prog-p1"/>
+  <rect x="32" y="426" width="0" height="2.5" rx="1.25" fill="#10b981" class="prog-p2"/>
+</svg>
